@@ -1,0 +1,15 @@
+name: adventofcode26
+description: Advent of Code 2026 solutions in Dart.
+version: 1.0.0
+repository: https://github.com/carsonoid/adventofcode26
+
+environment:
+  sdk: ^3.14.0
+
+# Add regular dependencies here.
+dependencies:
+  path: ^1.9.0
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.6
