@@ -5,24 +5,19 @@ void main(List<String> arguments) {
   final file = File(arguments[0]);
   final lines = file.readAsLinesSync(encoding: utf8);
 
-  var ids = <String, int>{};
+  final ids = <String, int>{};
 
   for (var line in lines) {
-    var count = ids[line];
-    count ??= 0;
-    count++;
-    ids[line] = count;
+    ids.update(line, (count) => count + 1, ifAbsent: () => 1);
   }
   print(ids);
 
-  var counts = <(String, int)>[];
-  ids.forEach((key, value) {
-    counts.add((key, value));
-  });
-
-  counts.sort((a, b) => b.$2.compareTo(a.$2));
+  final counts = ids.entries.toList()
+    ..sort((a, b) => b.value.compareTo(a.value));
 
   print(
-    int.parse(counts[0].$1) * int.parse(counts[1].$1) * int.parse(counts[2].$1),
+    int.parse(counts[0].key) *
+        int.parse(counts[1].key) *
+        int.parse(counts[2].key),
   );
 }
