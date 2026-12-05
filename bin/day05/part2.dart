@@ -129,7 +129,7 @@ class Button {
           cur.toString().replaceAll(replaceTarget!, replaceWith!),
         );
       case ButtonType.octal:
-        return octal(cur);
+        return cur.parseOctal();
       case ButtonType.backspace:
         if (cur == 0) return 0;
         final parts = cur.toString().split('')..removeLast();
@@ -154,14 +154,18 @@ class Button {
   }
 }
 
-int octal(int octalNumber) {
-  if (octalNumber == 0) return 0;
+extension Octal on int {
+  int parseOctal() {
+    if (this == 0) return 0;
 
-  var result = "";
-  while (octalNumber > 0) {
-    int remainder = octalNumber % 8;
-    octalNumber = octalNumber ~/ 8;
-    result = remainder.toString() + result;
+    var octalNumber = this;
+
+    var result = "";
+    while (octalNumber > 0) {
+      int remainder = octalNumber % 8;
+      octalNumber = octalNumber ~/ 8;
+      result = remainder.toString() + result;
+    }
+    return int.parse(result);
   }
-  return int.parse(result);
 }
